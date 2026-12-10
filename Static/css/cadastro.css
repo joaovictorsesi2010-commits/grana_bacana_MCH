@@ -209,3 +209,60 @@ button:hover {
     /*Muda o fundo para azul médio*/
     background-color: var(--azul-medio);
 }
+
+/*Configura a mensagem de login*/
+.login {
+    /*Centraliza o texto*/
+    text-align: center;
+    /*Define o tamanho da letra*/
+    font-size: 10px;
+    /*Define a cor do texto*/
+    color: var(--azul-escuro);
+}
+
+/*Configura o link de login*/
+.login a {
+    /*Define a cor do link*/
+    color: var(--azul-marinho);
+    /*Deixa o texto em negrito*/
+    font-weight: 700;
+    /*Remove o sublinhado*/
+    text-decoration: none;
+}
+
+/*Configura as mensagens flash*/
+.flash {
+    /*Faz a mesnsagem ocupar a largura disponivel*/
+    width: 100%;
+    /*Centraliza o texto*/
+    text-align: center;
+    /*Define o tamanho da letra*/
+    font-size: 10px;
+    /*Adiciona espaço abaixo da mensagem*/
+    margin-bottom: 12px;
+}
+
+/*Configura cada mensagem*/
+.flash div {
+    /*Adiciona espaço interno*/
+    padding: 9px;
+    /*Arredonda os cantos*/
+    border-radius: 5px;
+    /*Separa mensagens diferentes*/
+    margin-bottom: 5px;
+    /*Considera o espaço interno na largura*/
+    box-sizing: border-box;
+}
+
+/*Configura as mensagens de sucesso*/
+.flash .success {
+    background-color: #E2F3E9;
+    color: #246b45;
+    border: 1px solid #B8DEC8;
+}
+
+.flash .error {
+    background-color: #FCE8E8;
+    color: #A52A2A;
+    border: 1 px solid #F0C2C2;
+}
