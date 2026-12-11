@@ -11,7 +11,7 @@ app = Flask(__name__, static_folder='Static', template_folder='Templates', stati
 app.config['SECRET_KEY'] = '****'
 
 host = "localhost"
-database = r"\BANCO.FDB"
+database = r"C:\Users\Aluno\Desktop\grana_bacana_MCH\BANCO.FDB"
 user = "sysdba"
 #Define a senha utilizada para acessar o banco de dados
 password = "sysdba"
@@ -112,22 +112,22 @@ def pagina_cadastro():
 
     #Caso o usuário apenas acesse a página, sem enviar o formulário
     #Carrega o arquivo cadastro.html
-    return redirect(url_for('cadastro.html'))
+    return render_template('cadastro.html')
 
 
 #Cria a rota de login
-@app.route('/login', methods=['GET', 'POST'])
+#@app.route('/login', methods=['GET', 'POST'])
 #Define a função de login
-def pagina_login():
+#def pagina_login():
     #Verifica se o formulário foi enviado
-    if request.method == 'POST':
+    #if request.method == 'POST':
             #Recebe os dados do formulário
-            email = request.form['email']
-            senha = request.form['senha']
+            #email = request.form['email']
+            #senha = request.form['senha']
             
-            try:
+            #try:
                 #Cria o cursor
-                cursor = con.cursor()
+                #cursor = con.cursor()
 
 #Verifica se o arquivo está sendo executado diretamente
 if __name__ == "__main__":
