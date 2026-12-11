@@ -71,7 +71,7 @@ header {
     /*Mantém a proporção original da imagem*/
     object-fit: contain;
 }
-
+    
 /*Configura o título do cadastro*/
 h2 {
     /*Centraliza o texto*/
@@ -118,13 +118,13 @@ form {
     align-items: center;
     /*Adiciona uma borda cinza de 1px*/
     border: 1px solid #D5DDE3;
-    /*Arredonda os cantos da caixa*/
+    /*Arredonda os cantos do campo*/
     border-radius: 6px;
-    /*Define a cor de fundo da caixa*/
+    /*Define a cor de fundo do campo*/
     background-color: var(--azul-bebe);
     /*Adiciona espaço interno nas laterais*/
     padding: 0 7px;
-    /*Inclui o padding e a borda no tamanho da caixa*/
+    /*Inclui o padding e a borda no tamanho do campo*/
     box-sizing: border-box;
 }
 
@@ -244,7 +244,7 @@ button:hover {
 
 /*Configura cada mensagem*/
 .flash div {
-    /*Adiciona espaço interno*/
+    /*Adiciona espaço interno, para todos os lados*/
     padding: 9px;
     /*Arredonda os cantos*/
     border-radius: 5px;
@@ -256,13 +256,20 @@ button:hover {
 
 /*Configura as mensagens de sucesso*/
 .flash .success {
+    /*Deixa o fundo com um tom de verde*/
     background-color: #E2F3E9;
+    /*Deixa a cor do texto verde*/
     color: #246b45;
+    /*Adiciona uma borda verde de 1 px*/
     border: 1px solid #B8DEC8;
 }
 
+/*Configura as mensagens de erro*/
 .flash .error {
+    /*Deixa o fundo com um tom avermelhado*/
     background-color: #FCE8E8;
+    /*Deixa a cor do texto vermelha*/
     color: #A52A2A;
+    /*Adiciona uma borda vermelha de 1 px*/
     border: 1 px solid #F0C2C2;
 }

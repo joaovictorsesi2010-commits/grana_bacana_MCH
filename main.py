@@ -115,7 +115,19 @@ def pagina_cadastro():
     return redirect(url_for('cadastro.html'))
 
 
-
+#Cria a rota de login
+@app.route('/login', methods=['GET', 'POST'])
+#Define a função de login
+def pagina_login():
+    #Verifica se o formulário foi enviado
+    if request.method == 'POST':
+            #Recebe os dados do formulário
+            email = request.form['email']
+            senha = request.form['senha']
+            
+            try:
+                #Cria o cursor
+                cursor = con.cursor()
 
 #Verifica se o arquivo está sendo executado diretamente
 if __name__ == "__main__":
