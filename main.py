@@ -129,7 +129,15 @@ def pagina_cadastro():
                 #Cria o cursor
                 #cursor = con.cursor()
 
+@app.route('/inicio')
+def pagina_inicio():
+
+    if 'id_usuario' in session:
+        return render_template('inicio.html')
+
+    return redirect(url_for('pagina_login'))
+
 #Verifica se o arquivo está sendo executado diretamente
 if __name__ == "__main__":
     #Inicia o servidor Flask em modo de desenvolvimento
-    app.run(debug=True)
+    app.run(debug=True) 

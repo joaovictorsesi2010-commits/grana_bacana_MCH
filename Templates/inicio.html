@@ -1,0 +1,41 @@
+<!--Indica que o documento utiliza HTML5-->
+<!DOCTYPE html>
+<!--Define o idioma, e a direção do texto como esquerda para direita-->
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Início - Grana Bacana</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/inicio.css') }}">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="{{ url_for('static', filename='uploads/logo.png') }}"" alt="Logo Grana Bacana">
+        </div>
+
+        <nav>
+            <a href="{{ url_for('pagina_inicio') }}">
+                <img src="{{ url_for('static', filename='uploads/') }}" alt="">
+                <span>Início</span>
+            </a>
+
+            <a href="#">
+                <img src="{{ url_for('static', filename='uploads/') }}" alt="">
+                <span>Despesas</span>
+            </a>
+
+            <a href="#">
+                <img src="{{ url_for('static', filename='uploads/') }}" alt="">
+                <span>Rendimentos</span>
+            </a>
+        </nav>
+    </header>
+
+    <main>
+
+    </main>
+    
+</body>
+</html>
