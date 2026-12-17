@@ -1,40 +1,52 @@
 <!--Indica que o documento utiliza HTML5-->
 <!DOCTYPE html>
-<!--Define o idioma, e a direção do texto como esquerda para direita-->
+<!--Define o idioma como pt-br, e a direção do texto como esquerda para direita-->
 <html lang="pt-br">
 <head>
+    <!--Permite utilizar caracteres especiais-->
     <meta charset="UTF-8">
+    <!--Adapta a página ao tamanho do dispositivo-->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--Define o título que aparece na aba do navegador-->
     <title>Início - Grana Bacana</title>
+    <!--Conecta o arquivo CSS responsável pela aparência da página-->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/inicio.css') }}">
 </head>
-<body>
 
+<!--Inicia o conteúdo visível da página-->
+<body>
+    <!--Cria o cabeçalho para a logo e a navegação-->
     <header>
         <div class="logo">
-            <img src="{{ url_for('static', filename='uploads/logo.png') }}"" alt="Logo Grana Bacana">
+            <!--Adiciona a imagem da logo-->
+            <img src="{{ url_for('static', filename='uploads/logo.png') }}" alt="Logo Grana Bacana">
         </div>
-
+        <!--Começa a parte de links de navegação-->
         <nav>
             <a href="{{ url_for('pagina_inicio') }}">
-                <img src="{{ url_for('static', filename='uploads/') }}" alt="">
+                <!--Adiciona a imagem do ícone-->
+                <img src="{{ url_for('static', filename='uploads/Icone-de-carteira.png') }}" alt="Ícone de carteira" class="icone">
                 <span>Início</span>
             </a>
 
             <a href="#">
-                <img src="{{ url_for('static', filename='uploads/') }}" alt="">
+                <!--Adiciona a imagem do ícone-->
+                <img src="{{ url_for('static', filename='uploads/Icone-de-boleto.png') }}" alt="Ícone de boleto" class="icone">
                 <span>Despesas</span>
             </a>
 
             <a href="#">
-                <img src="{{ url_for('static', filename='uploads/') }}" alt="">
+                <!--Adiciona a imagem do ícone-->
+                <img src="{{ url_for('static', filename='uploads/Icone-de-moedas-escuro.png') }}" alt="Ícone de moedas" class="icone">
                 <span>Rendimentos</span>
             </a>
+        <!--Fecha a parte de navegação-->
         </nav>
+    <!--Encerra o cabeçalho-->
     </header>
-
+    <!--Cria a área principal do início-->
     <main>
-
+        
     </main>
     
 </body>

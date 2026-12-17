@@ -1,5 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700&display=swap');
 
+/*Guarda as cores em variáveis para facilitar a alteração*/
 :root {
     --azul-escuro: #0B1F3B;
     --azul-marinho: #123A63;
@@ -8,65 +9,112 @@
     --azul-bebe: #F0FBFF;
 }
 
+/*Configura o fundo e a fonte de texto da página*/
 body {
+    /*Remove as margens padrão do navegador*/
     margin: 0;
+    /*Define a fonte principal, e as alternativas*/
     font-family: "Plus Jakarta Sans", Arial, sans-serif;
+    /*Define a cor do fundo*/
     background-color: var(--azul-bebe);
 }
 
+/*Configura o header*/
 header {
+    /*Define a largura*/
     width: 100%;
+    /*Define a altura*/
     height: 65px;
+    /*Define a cor de fundo*/
     background-color: var(--azul-bebe);
+    /*Usa o display flex para organizar os elementos*/
     display: flex;
+    /*Alinha os elementos verticalmente ao centro*/
     align-items: center;
-    border-bottom: 1px solid #DCE8F1;
 }
 
+/*Define o tamanho e ajusta o espaço para a logo*/
 .logo {
+    /*Define a largura*/
     width: 190px;
+    /*Usa o display flex para organizar o elemento*/
     display: flex;
+    /*Alinha o elemento verticalmente ao centro*/
     align-items: center;
+    /*Adiciona um espaço interno de 20px na esquerda*/
     padding-left: 20px;
 }
 
+/*Define o tamanho e ajusta a logo*/
 .logo img {
-    width: 145px;
+    /*Define a largura*/
+    width: 175px;
+    /*Define a altura*/
     height: auto;
+    /*Adiciona 5px de margem em cima*/
+    margin-top: 20px;
 }
 
+/*Configura a area de navegação*/
 nav {
+    /*Usa o display flex para organizar os elementos*/
     display: flex;
+    /*Alinha os elementos verticalmente ao centro*/
     align-items: center;
+    /*Adiciona espaço entre os elementos*/
     gap: 35px;
+    /*Define a altura da area de navegação*/
     height: 100%;
 }
 
+/*Configura os links de navegação*/
 nav a {
+    /*Define a altura*/
     height: 100%;
+    /*Usa o display flex para organizar os elementos*/
     display: flex;
+    /*Coloca os elementos um abaixo do outro*/
     flex-direction: column;
+    /*Centraliza na horizontal e no meio*/
     justify-content: center;
+    /*Alinha os elementos verticalmente ao centro*/
     align-items: center;
+    /*Adiciona espaço entre os elementos*/
     gap: 2px;
+    /*Define a cor da fonte*/
     color: var(--azul-marinho);
+    /*Remove o sublinhado*/
     text-decoration: none;
-    font-size: 11px;
+    /*Define o tamanho da letra*/
+    font-size: 16px;
+    /*Deixa o texto em semi-negrito*/
     font-weight: 600;
 }
 
+/*Configura os ícones*/
 .icone {
-    font-size: 23px;
-    font-weight: bold;
+    /*Define a altura*/
+    height: 30px;
+    /*Define a largura*/
+    width: 30px;
 }
 
+/*Altera a cor do link quando o mouse passa sobre ele*/
 nav a:hover {
+    /*Muda a cor para azul médio*/
     color: var(--azul-medio);
 }
 
+/*Configura a parte principal do início*/
 main {
+    /*Define a altura minima*/
+    min-height: 660px;
+    /*Adiciona a imagem de fundo*/
     background-image: url("../Uploads/background.png");
+    /*Faz a imagem ocupar todo o espaço disponível*/
     background-size: cover;
+    /*Centraliza a imagem de fundo*/
     background-position: center;
+    /*Impede que a imagem se repita*/
     background-repeat: no-repeat;
 }

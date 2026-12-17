@@ -23,7 +23,7 @@ con = fdb.connect(host=host, database=database, user=user, password=password)
 #methods: tipos de requisição HTTP (mensagem do cliente ao servidor) que aquela rota tem permissão para processar
 #GET: permite acessar a página
 #POST: permite enviar informações preenchidas no formulário
-@app.route('/', methods=['GET', 'POST'])
+@app.route('/a', methods=['GET', 'POST'])
 def pagina_cadastro():
     #Verifica se o formulário foi enviado pelo método POST
     if request.method == 'POST':
@@ -129,13 +129,13 @@ def pagina_cadastro():
                 #Cria o cursor
                 #cursor = con.cursor()
 
-@app.route('/inicio')
+@app.route('/')
 def pagina_inicio():
 
-    if 'id_usuario' in session:
-        return render_template('inicio.html')
+    #if 'id_usuario' in session:
+    return render_template('inicio.html')
 
-    return redirect(url_for('pagina_login'))
+    #return redirect(url_for('pagina_login'))
 
 #Verifica se o arquivo está sendo executado diretamente
 if __name__ == "__main__":
