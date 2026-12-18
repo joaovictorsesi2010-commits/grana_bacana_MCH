@@ -5,9 +5,52 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - Grana Bacana</title>
 
-    <link rel="stylesheet" href="{{ url_for('static, filename='css/login.css' ') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
 </head>
 <body>
+    <main>
+        <div class="lado-ilustracao"></div>
+
+        <div class="lado-login">
+
+            <header>
+                <img class="logo" src="{{ url_for('static', filename='uploads/logo.png') }}" alt="Logo Grana Bacana">
+            </header>
+
+            <h2>Login</h2>
+            <p class="subtitulo">Acesse sua conta</p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="flash">
+                        {% for category, message in messages %}
+                            <div class="mesagem {{ category }}"> {{ message }} </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <form action="{{ url_for('pagina_login') }}" method="POST">
+                <div class="campo">
+                    <img src="{{ url_for('static', filename='uploads/Icone-de-email.png') }}" alt="Icone de email">
+                    <input type="email" id="email" name="email" placeholder="E-mail" required>
+                </div>
+
+                <div class="campo">
+                    <img src="{{ url_for('static', filename='uploads/Icone-de-cadeado.png') }}" alt="Icone de cadeado">
+                    <input type="password" id="senha" name="senha" placeholder="Senha" required>
+                </div>
+
+                <button type="submit">Entrar</button>
+            </form>
+
+            <p class="cadastro">
+                Não tem cadastro?
+
+                <a href="{{ url_for('pagina_cadastro')}}">Cadastre-se</a>
+            </p>
+        </div> 
+    </main>
     
 </body>
 </html>

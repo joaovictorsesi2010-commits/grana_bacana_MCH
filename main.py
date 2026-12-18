@@ -23,7 +23,7 @@ con = fdb.connect(host=host, database=database, user=user, password=password)
 #methods: tipos de requisição HTTP (mensagem do cliente ao servidor) que aquela rota tem permissão para processar
 #GET: permite acessar a página
 #POST: permite enviar informações preenchidas no formulário
-@app.route('/a', methods=['GET', 'POST'])
+@app.route('/', methods=['GET', 'POST'])
 def pagina_cadastro():
     #Verifica se o formulário foi enviado pelo método POST
     if request.method == 'POST':
@@ -56,7 +56,10 @@ def pagina_cadastro():
         if Vdiaria <= 0 or minPacotes <= 0 or adicional <= 0:
             flash('Os valores não podem ser negativos ou 0', 'error')
             return redirect(url_for('pagina_cadastro'))
-            
+        
+        #Cria um cursor para executar comandos no banco
+        cursor = con.cursor()
+
         #Inicia o tratamento de erros
         try:
             #Verifica se a senha e a confirmação são diferentes
@@ -116,26 +119,60 @@ def pagina_cadastro():
 
 
 #Cria a rota de login
-#@app.route('/login', methods=['GET', 'POST'])
+@app.route('/login', methods=['GET', 'POST'])
 #Define a função de login
-#def pagina_login():
+def pagina_login():
     #Verifica se o formulário foi enviado
-    #if request.method == 'POST':
-            #Recebe os dados do formulário
-            #email = request.form['email']
-            #senha = request.form['senha']
+    if request.method == 'POST':
+        #Recebe os dados do formulário
+        email = request.form['email']
+        senha = request.form['senha']
             
-            #try:
-                #Cria o cursor
-                #cursor = con.cursor()
+        try:
+            #Cria o cursor
+            cursor = con.cursor()
+            #Busca o usuário pelo e-mail
+            cursor.execute("""SELECT ID_USUARIO, SENHA FROM USUARIO WHERE EMAIL = ?""", (email,))
+            #Guarda os dados encontrados
+            usuario = cursor.fetchone()
 
-@app.route('/')
+            #Verifica se o e-mail existe
+            if usuario:
+                #Verifica se a senha está correta
+                if check_password_hash(usuario[1], senha):
+                    #Guarda o id do usuário na sessão
+                    session['id_usuario'] = usuario[0]
+                    #Redireciona para a pagina inicial
+                    return redirect(url_for('pagina_inicio'))
+                else:
+                    #Informa que a senha está incorreta
+                    flash('Senha incorreta', 'error')
+
+            else:,  
+                #Informa que o e-mail não foi encontrado
+                flash('E-mail não cadastrado', 'error')
+
+            #Fecha o cursor
+            cursor.close()
+
+        #Caso aconteça algum erro
+        except Exception as erro:
+            #Exibe uma mensagem de erro
+            flash(f'Erro ao realizar o login: {erro}', 'error')
+
+    #Abre a página de login
+    return render_template('login.html')
+
+#Cria a rota da página inicial
+@app.route('/inicio')
+#Define a função da pagina inicial
 def pagina_inicio():
-
-    #if 'id_usuario' in session:
-    return render_template('inicio.html')
-
-    #return redirect(url_for('pagina_login'))
+    #Verifica se o usuário está logado
+    if 'id_usuario' in session:
+        #Carrega a página inicial
+        return render_template('inicio.html')
+    #Redireciona para a página de login
+    return redirect(url_for('pagina_login'))
 
 #Verifica se o arquivo está sendo executado diretamente
 if __name__ == "__main__":
